@@ -1812,7 +1812,8 @@
     "zhu-ahlberg-2004.pdf",
     "zietsch-genomic-evidence-consistent-2021.pdf",
     "zimmer-origins-on-origin-2009.pdf",
-    "zoology-sexperhaps-a-good-idea-after-all-2007.pdf"
+    "zoology-sexperhaps-a-good-idea-after-all-2007.pdf",
+    "fish-fossil.pdf"
   ],
   "excluded_tracked": [
     ".gitignore",
@@ -1906,6 +1907,7 @@
   ],
   "local_additions": [
     "video/EFI.mp4",
-    "video/Busted.mp4"
+    "video/Busted.mp4",
+    "fish-fossil.pdf"
   ]
 }
