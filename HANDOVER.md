@@ -17,7 +17,7 @@ personal data.
 
 - Host: Cloudflare Pages, project `scienceagainstevolution`. Pushing to `main`
   deploys. Site: https://scienceagainstevolution.pages.dev (also served at
-  www.scienceagainstevolution.com).
+  www.scienceagainstevolution.com and scienceagainstevolution.co.uk).
 - Only files listed in `tools/public_files.json` are published. **A new file
   that is not added to that list will not appear on the site.** This file,
   `tools/` and `*.bak` are not published.
@@ -52,7 +52,7 @@ Test a build locally (the output folder must be new or empty):
 Volume 1 issue 1 is October 1996; each volume starts in October.
 
 There are three home pages. `index.html` is the current one, `index.shtml` is
-nearly the same, and `index.htm` is a much older version.
+nearly the same, and `index.htm` is a much older version kept as history.
 
 ## Project shorthand in the commit history
 
@@ -62,45 +62,51 @@ nearly the same, and `index.htm` is a much older version.
 - **Gate / Batch / row**: approval stages and items in worklists kept outside
   this repo. Their exact definitions are not recorded here.
 
+## Fixed on 24 December 2026
+
+- **Search** handles several words, and lists pages containing all of them first.
+- **Home links** on 916 pages go to `index.html`; "Do-While Jones" bylines go to
+  `dwj/index.htm`. `index.htm` and `index.shtml` themselves were left as they were.
+- **106 of 153 lost pictures** were rebuilt from PDFs in this repo by
+  `tools/restore_images.py`. `tools/restored_images.json` records the source of each.
+  Three (`v19i12g1`, `v20i1g2`, `v21i5g3`) come from the paper the article cites,
+  not the newsletter, so the original crop may have differed. `v21i5g2` is a black
+  and white rendering because its colour table was lost.
+
 ## Known defects
 
-Nothing below has been fixed yet. Suggested order:
-
-1. **Search fails for two or more words.** The form sends spaces as `+`;
-   `getParam` in `search.html` does not turn them back into spaces. Fix: replace
-   `+` with a space before `decodeURIComponent`.
-2. **153 image files are really HTML**, 151 of them Wayback Machine pages, across
-   86 pages. 95 belong to issues whose newsletter PDF opens, and sampled PDFs
-   (19-4, 20-5, 24-4, 25-7) did contain the missing figures. Recover with
-   `pdfimages -png vol24-4.pdf out`, ignore the logo, and match each by eye.
-   List the bad files:
+1. **47 pictures are still missing**: the files are Wayback Machine pages with
+   picture names. The owner has already searched the Wayback Machine, so do not
+   repeat that. The owner holds originals of `v10i1g1.jpg` and `v10i1g2.jpg`. List
+   the rest with:
 
        git ls-files -z | xargs -0 file --mime-type | grep -iE '\.(jpg|gif|png|pdf): *text/html'
 
-3. **Newsletter PDFs.** 13 do not open: 12-7, 18-9, 21-5, 21-8, 22-3, 22-4,
+   Parts of `v22i3g1`, `v22i4g2`, `v23i10g2`, `v23i11g2` and `v24i2g4` survive in
+   cut-off PDFs, but the pictures are incomplete, so they were not used.
+2. **Newsletter PDFs.** 13 do not open: 12-7, 18-9, 21-5, 21-8, 22-3, 22-4,
    23-7, 23-8, 23-9, 23-10, 23-11, 24-2, 26-1. 23-12 opens but is truncated.
-   27 more are linked but absent: 15-8 to 15-12, 16-1, 16-3, 17-4, 17-5, 17-6,
-   17-8 to 17-12, 18-1, 18-3, 19-6, 19-8, 19-10 to 19-12, 20-1 to 20-3, 20-10,
-   21-2. The HTML articles for every issue are present.
-4. **86 "Do-While Jones" byline links 404**, because they point to `dwj` and that
-   folder has no `index.html`. Fix: add `dwj/index.html` (and list it in the manifest).
-5. **Home links go to the wrong page.** 457 pages link to the old `index.htm`,
-   464 to `index.shtml`, and only one to `index.html`.
-6. **`v26i1n.htm` line 60**: a quoted abstract is crushed into a broken `<a>` tag
+   27 more are linked but absent, and accepted as missing: 15-8 to 15-12, 16-1,
+   16-3, 17-4, 17-5, 17-6, 17-8 to 17-12, 18-1, 18-3, 19-6, 19-8, 19-10 to 19-12,
+   20-1 to 20-3, 20-10, 21-2. The HTML articles for every issue are present.
+3. **`v26i1n.htm` line 60**: a quoted abstract is crushed into a broken `<a>` tag
    and is invisible. The source is `zietsch-genomic-evidence-consistent-2021.pdf`.
    `v7i1f.htm` line 96 has a smaller case.
-7. **`new.xml`** (the RSS feed) is a saved Wayback Machine page, not a feed.
-8. **`berkman.som.pdf`** is a copy of `berkman-plutzer-2011.pdf`; the name
+4. **`new.xml`** (the RSS feed) is a saved Wayback Machine page, not a feed.
+5. **`berkman.som.pdf`** is a copy of `berkman-plutzer-2011.pdf`; the name
    suggests it should be the supplementary material.
-9. Missing media: nine files in `music/` and `video/`, `dwj/LCSP.pdf`,
+6. Missing media: nine files in `music/` and `video/`, `dwj/LCSP.pdf`,
    `dwj/ACSP.pdf`, `HardRock.pdf`, `TreeDatabase.xls`, `v23i3.xls`, `v23i3xls.pdf`.
-10. 23 email links lack `mailto:`. The addresses may no longer work.
+7. 23 email links lack `mailto:`. The addresses probably no longer work.
+8. **On hold, do not guess:** in-page links with no matching target in `v5i6f`,
+   `v8i1e`, `v17i2f`, `v20i5f`, `v20i6e`, `v21i10f`, `v26i1n` and `v26i2f`. The
+   owner decides what each one meant.
 
 ## Traps
 
 - Every damaged file above has been that way since the first commit, so git
-  history holds no good copy. Look in newsletter PDFs, the Wayback Machine or
-  the owner's own files.
+  history holds no good copy. The newsletter PDFs have been used already; the
+  owner's own files are the best remaining source.
 - When downloading from the Wayback Machine, use the raw form
   (`/web/<timestamp>id_/<url>`) and check the file type and size afterwards.
   Several broken PDFs are exactly 1,048,576 bytes: downloads cut off at 1 MiB.
