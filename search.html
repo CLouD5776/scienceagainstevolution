@@ -50,7 +50,8 @@ function loadIndex() {
 function getParam(name) {
   var pairs = window.location.search.slice(1).split('&');
   for (var i = 0; i < pairs.length; i++) {
-    var p = pairs[i].split('=');
+    // Browsers send spaces from the search form as "+".
+    var p = pairs[i].replace(/\+/g, ' ').split('=');
     if (decodeURIComponent(p[0]) === name) return decodeURIComponent(p[1] || '');
   }
   return '';
@@ -66,15 +67,20 @@ function doSearch(q) {
     var page = siteIndex[i];
     var haystack = ((page.title || '') + ' ' + (page.text || '')).toLowerCase();
     var score = 0;
+    var found = 0;
     for (var t = 0; t < terms.length; t++) {
       var re = new RegExp(terms[t].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
       var matches = haystack.match(re);
-      if (matches) score += matches.length;
+      if (matches) {
+        score += matches.length;
+        found++;
+      }
     }
     if (score > 0) scored.push({url: page.url, title: page.title,
-                                 snippet: page.snippet, score: score});
+                                 snippet: page.snippet, score: score, found: found});
   }
-  scored.sort(function(a, b) { return b.score - a.score; });
+  // Pages containing every word come first, then most mentions.
+  scored.sort(function(a, b) { return b.found - a.found || b.score - a.score; });
   var top = scored.slice(0, 30);
   var div = document.getElementById('results');
   if (!top.length) {
